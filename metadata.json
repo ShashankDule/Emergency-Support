@@ -1,0 +1,6 @@
+{
+  "name": "VitalRound",
+  "description": "Caregiver medication schedule tracker, live dose reminders, and GPS emergency hospital locator.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

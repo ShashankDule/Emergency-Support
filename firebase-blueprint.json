@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "CaregiverProfile": {
+      "title": "CaregiverProfile",
+      "description": "Caregiver account profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient care profile managed by a caregiver.",
+      "type": "object",
+      "properties": {
+        "caregiverId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "age": {
+          "type": "number"
+        },
+        "bloodType": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "allergies": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "primaryPhysician": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "emergencyContactPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["caregiverId", "fullName", "age", "createdAt", "updatedAt"]
+    },
+    "Medication": {
+      "title": "Medication",
+      "description": "Medication prescription and daily schedule for a patient.",
+      "type": "object",
+      "properties": {
+        "caregiverId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dosage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "form": {
+          "type": "string",
+          "enum": ["Tablet", "Capsule", "Liquid", "Injection", "Inhaler", "Topical", "Drops", "Patch"]
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "scheduledTimes": {
+          "type": "array",
+          "description": "Up to 8 HH:MM 24-hour dose times per day."
+        },
+        "supplyCount": {
+          "type": "number"
+        },
+        "prescriber": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "caregiverId",
+        "patientId",
+        "name",
+        "dosage",
+        "form",
+        "scheduledTimes",
+        "supplyCount",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoseLog": {
+      "title": "DoseLog",
+      "description": "Audit record of a scheduled medication dose being taken or skipped.",
+      "type": "object",
+      "properties": {
+        "caregiverId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "medicationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "medicationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dosage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "scheduledTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["taken", "skipped"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "loggedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "caregiverId",
+        "patientId",
+        "medicationId",
+        "medicationName",
+        "dosage",
+        "dateKey",
+        "scheduledTime",
+        "status",
+        "loggedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/caregivers/{caregiverId}": {
+      "schema": { "$ref": "#/entities/CaregiverProfile" },
+      "description": "Private profile document for each authenticated caregiver."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Patient records owned by a caregiver."
+    },
+    "/patients/{patientId}/medications/{medicationId}": {
+      "schema": { "$ref": "#/entities/Medication" },
+      "description": "Medications and daily schedules belonging to a patient."
+    },
+    "/patients/{patientId}/doseLogs/{logId}": {
+      "schema": { "$ref": "#/entities/DoseLog" },
+      "description": "Daily medication adherence logs for a patient."
+    }
+  }
+}

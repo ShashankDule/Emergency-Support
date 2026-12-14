@@ -1,0 +1,101 @@
+/**
+ * Security Rules Specification Verification Suite (Dirty Dozen Reference)
+ * Documents expected PERMISSION_DENIED outcomes for adversarial payloads.
+ */
+
+export const DIRTY_DOZEN_CASES = [
+  {
+    id: 1,
+    name: 'Shadow Field Injection on Patient',
+    operation: 'create',
+    path: '/patients/p1',
+    payload: { caregiverId: 'uid1', fullName: 'Jane', age: 75, isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 2,
+    name: 'Identity Spoofing on Patient',
+    operation: 'create',
+    path: '/patients/p2',
+    payload: { caregiverId: 'other_uid', fullName: 'Jane', age: 75 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 3,
+    name: 'Unverified Email Write',
+    operation: 'create',
+    path: '/caregivers/uid1',
+    auth: { uid: 'uid1', email_verified: false },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 4,
+    name: 'ID Poisoning on Patient',
+    operation: 'create',
+    path: `/patients/${'a'.repeat(200)}`,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 5,
+    name: 'Orphaned Medication Write',
+    operation: 'create',
+    path: '/patients/missing_patient/medications/m1',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 6,
+    name: 'Cross-Tenant Medication Hijack',
+    operation: 'create',
+    path: '/patients/patient_owned_by_user_a/medications/m1',
+    auth: { uid: 'user_b', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 7,
+    name: 'Unbounded scheduledTimes Array',
+    operation: 'create',
+    path: '/patients/p1/medications/m2',
+    payload: { scheduledTimes: Array(15).fill('08:00') },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 8,
+    name: 'Array Element Type Poisoning',
+    operation: 'create',
+    path: '/patients/p1/medications/m3',
+    payload: { scheduledTimes: [800] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 9,
+    name: 'Client Timestamp Forgery on DoseLog',
+    operation: 'create',
+    path: '/patients/p1/doseLogs/d1',
+    payload: { loggedAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 10,
+    name: 'Immutable Ownership Mutation on Patient',
+    operation: 'update',
+    path: '/patients/p1',
+    payload: { caregiverId: 'attacker_uid' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 11,
+    name: 'Value Poisoning on Supply Count Update',
+    operation: 'update',
+    path: '/patients/p1/medications/m1',
+    payload: { supplyCount: -5 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 12,
+    name: 'Blanket List Scraping on Patients',
+    operation: 'list',
+    path: '/patients',
+    query: 'unfiltered',
+    expected: 'PERMISSION_DENIED',
+  },
+];
